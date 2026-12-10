@@ -1,0 +1,297 @@
+/* ==============================================================
+   ArganCoop — RTL Overrides for Arabic language support
+   Apply by adding .ar-mode to root or using:
+   scene.getStylesheets().add("styles/rtl-overrides.css");
+   and toggling .ar-mode class on root container.
+   ============================================================== */
+
+/* ---- Root direction awareness ---- */
+.ar-mode {
+    -fx-alignment: center-right;
+}
+
+/* ---- Sidebar ---- */
+.ar-mode .sidebar .nav-item {
+    -fx-graphic-text-gap: 12;
+    -fx-content-display: right;
+    -fx-alignment: center-right;
+}
+
+/* ---- Page header ---- */
+.ar-mode .page-header {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .page-header .page-title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Form labels ---- */
+.ar-mode .form-label {
+    -fx-alignment: baseline-right;
+}
+
+/* ---- Table columns ---- */
+.ar-mode .table-view .column-header {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .table-view .column-header .label {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .table-view .table-cell {
+    -fx-alignment: center-right;
+}
+
+/* ---- Button groups ---- */
+.ar-mode .btn-group {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .action-bar {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .btn-group .btn,
+.ar-mode .action-bar .action-button {
+    -fx-content-display: right;
+}
+
+/* ---- Action bar ---- */
+.ar-mode .action-button {
+    -fx-graphic-text-gap: 6;
+    -fx-content-display: right;
+}
+
+/* ---- Modal ---- */
+.ar-mode .modal-header {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .modal-footer {
+    -fx-alignment: center-left;
+}
+
+.ar-mode .modal-content {
+    -fx-alignment: center-right;
+}
+
+/* ---- Tabs ---- */
+.ar-mode .tab-pane .tab {
+    -fx-content-display: right;
+}
+
+.ar-mode .tab-pane .tab .tab-label {
+    -fx-content-display: right;
+}
+
+.ar-mode .tab-pane .tab-header-area {
+    -fx-alignment: center-right;
+}
+
+/* ---- Search bar ---- */
+.ar-mode .search-bar {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .search-bar .text-field {
+    -fx-alignment: center-right;
+}
+
+/* ---- Status bar / Footer ---- */
+.ar-mode .status-bar {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .pagination-control {
+    -fx-alignment: center-left;
+}
+
+/* ---- Filter bar ---- */
+.ar-mode .filter-bar {
+    -fx-alignment: center-right;
+}
+
+/* ---- Form controls ---- */
+.ar-mode .text-field,
+.ar-mode .password-field,
+.ar-mode .text-area {
+    -fx-alignment: baseline-right;
+}
+
+.ar-mode .combo-box,
+.ar-mode .choice-box {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .combo-box .list-cell,
+.ar-mode .choice-box .list-cell {
+    -fx-alignment: center-right;
+}
+
+/* ---- Checkbox / Radio ---- */
+.ar-mode .check-box,
+.ar-mode .radio-button {
+    -fx-alignment: baseline-right;
+}
+
+/* ---- Stat cards ---- */
+.ar-mode .stat-card {
+    -fx-alignment: center;
+}
+
+.ar-mode .stat-card .stat-icon,
+.ar-mode .stat-card .stat-value,
+.ar-mode .stat-card .stat-label {
+    -fx-alignment: center;
+}
+
+/* ---- Card titles ---- */
+.ar-mode .card-title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Grid / Form rows ---- */
+.ar-mode .form-grid {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .grid-lines {
+    -fx-alignment: center-right;
+}
+
+/* ---- Login ---- */
+.ar-mode .login-root {
+    -fx-alignment: center;
+}
+
+.ar-mode .login-title,
+.ar-mode .login-subtitle {
+    -fx-alignment: center;
+}
+
+/* ---- Settings sections ---- */
+.ar-mode .settings-section {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .settings-section .settings-section-title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Empty state ---- */
+.ar-mode .empty-state {
+    -fx-alignment: center;
+}
+
+/* ---- Header bar ---- */
+.ar-mode .header-bar {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .header-title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Titled pane ---- */
+.ar-mode .titled-pane .title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Context menu ---- */
+.ar-mode .context-menu .menu-item {
+    -fx-alignment: center-right;
+}
+
+/* ---- Date picker ---- */
+.ar-mode .date-picker {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .date-picker .text-field {
+    -fx-alignment: center-right;
+}
+
+/* ---- Split menu button ---- */
+.ar-mode .split-menu-button .label {
+    -fx-alignment: center-right;
+}
+
+/* ---- Status badges ---- */
+.ar-mode .status-badge {
+    -fx-alignment: center;
+}
+
+/* ---- Badges ---- */
+.ar-mode .badge {
+    -fx-alignment: center;
+}
+
+/* ---- Navigation items ---- */
+.ar-mode .nav-item {
+    -fx-alignment: center-right;
+    -fx-graphic-text-gap: 12;
+    -fx-content-display: right;
+}
+
+/* ---- Page views ---- */
+.ar-mode .page-view {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .page-view-header {
+    -fx-alignment: center-right;
+}
+
+/* ---- Content area ---- */
+.ar-mode .content-area {
+    -fx-alignment: center-right;
+}
+
+/* ---- Progress bar ---- */
+.ar-mode .progress-bar {
+    -fx-alignment: center;
+}
+
+/* ---- Hyperlink ---- */
+.ar-mode .hyperlink {
+    -fx-alignment: baseline-right;
+}
+
+/* ---- Chart area ---- */
+.ar-mode .chart-area {
+    -fx-alignment: center;
+}
+
+.ar-mode .chart-area .chart-title {
+    -fx-alignment: center;
+}
+
+/* ---- Report section ---- */
+.ar-mode .report-section {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .report-section-title {
+    -fx-alignment: center-right;
+}
+
+/* ---- Form actions ---- */
+.ar-mode .form-actions {
+    -fx-alignment: center-left;
+}
+
+/* ---- Order summary (if used in JavaFX version) ---- */
+.ar-mode .order-summary {
+    -fx-alignment: center-right;
+}
+
+.ar-mode .order-summary-row {
+    -fx-alignment: center-right;
+}
+
+/* ---- Two-column layout ---- */
+.ar-mode .two-col {
+    -fx-alignment: center-right;
+}

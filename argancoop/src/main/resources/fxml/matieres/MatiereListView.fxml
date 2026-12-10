@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.MatiereController"
+      spacing="0" styleClass="page-view">
+  <VBox spacing="14" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.matieres" styleClass="page-view-title"/>
+        <Label text="%desc.matieres" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.add" styleClass="btn-primary" onAction="#handleAdd"/>
+      <Button text="%btn.edit" styleClass="btn-secondary btn-sm" onAction="#handleEdit"/>
+      <Button text="%btn.purchase.new" styleClass="btn-success btn-sm" onAction="#handlePurchase"/>
+      <Button text="%btn.history" styleClass="btn-outline btn-sm" onAction="#handlePurchaseHistory"/>
+      <Button text="%btn.stock.adjust" styleClass="btn-outline btn-sm" onAction="#handleAdjustStock"/>
+      <Button text="%btn.report.purchases" styleClass="btn-outline btn-sm" onAction="#handlePurchaseReport"/>
+      <Button text="%btn.configure.alerts" styleClass="btn-outline btn-sm" onAction="#handleConfigAlerts"/>
+      <Button text="%btn.export.pdf" styleClass="btn-outline btn-sm" onAction="#handleExportPdf"/>
+      <Button text="%btn.export.excel" styleClass="btn-outline btn-sm" onAction="#handleExportExcel"/>
+      <Button text="" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+  </VBox>
+  <VBox spacing="12" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <HBox spacing="10">
+      <TextField fx:id="searchField" promptText="%search.matieres"
+                 HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+      <ComboBox fx:id="typeFilter" promptText="%matiere.placeholder.type" prefWidth="180">
+      </ComboBox>
+      <Button text="%btn.delete" styleClass="btn-danger btn-sm" onAction="#handleDelete"/>
+    </HBox>
+    <TableView fx:id="matiereTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn text="%matiere.table.nom_fr"     prefWidth="200"/>
+        <TableColumn text="%matiere.table.nom_ar"     prefWidth="150"/>
+        <TableColumn text="%matiere.table.type"         prefWidth="110"/>
+        <TableColumn text="%matiere.table.stock" prefWidth="100"/>
+        <TableColumn text="%matiere.table.unite"        prefWidth="70"/>
+        <TableColumn text="%matiere.table.prix" prefWidth="120"/>
+        <TableColumn text="%matiere.table.valeur" prefWidth="110"/>
+        <TableColumn text="%matiere.table.fournisseur" prefWidth="140"/>
+        <TableColumn text="%matiere.table.alerte"       prefWidth="80"/>
+        <TableColumn text="%matiere.table.actions"      prefWidth="150"/>
+      </columns>
+      <placeholder>
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+          <Label text="🌱" style="-fx-font-size: 36px;"/>
+          <Label text="%matiere.empty" styleClass="empty-state-label"/>
+          <Button text="%matiere.empty.action" styleClass="btn-primary" onAction="#handleAdd"/>
+        </VBox>
+      </placeholder>
+    </TableView>
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="status-bar-row">
+      <Label fx:id="statusLabel" text="%matiere.count" styleClass="status-count-label"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="prevPageBtn" text="◀" styleClass="btn-outline-sm" onAction="#handlePrevPage"/>
+      <Label fx:id="pageLabel" text="%pagination.page" styleClass="pagination-label"/>
+      <Button fx:id="nextPageBtn" text="▶" styleClass="btn-outline-sm" onAction="#handleNextPage"/>
+    </HBox>
+  </VBox>
+</VBox>

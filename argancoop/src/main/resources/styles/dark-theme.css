@@ -1,0 +1,33 @@
+/* ============================================================
+   ArganCoop — Dark Theme Variables
+   ============================================================ */
+.root {
+    -fx-primary:         #D4A843;
+    -fx-primary-dark:    #B8922A;
+    -fx-primary-light:   #E8C97A;
+    -fx-secondary:       #5A8F5A;
+    -fx-secondary-dark:  #3D6B3D;
+    -fx-bg:              #1A1A1A;
+    -fx-surface:         #242424;
+    -fx-text:            #E8E0D4;
+    -fx-text-light:      #9A8E80;
+    -fx-danger:          #E74C3C;
+    -fx-success:         #2ECC71;
+    -fx-warning:         #F39C12;
+    -fx-info:            #3498DB;
+    -fx-sidebar-bg:      #111111;
+    -fx-sidebar-hover:   #1F1208;
+    -fx-radius:          10px;
+    -fx-radius-sm:       6px;
+}
+.table-row-cell { -fx-background-color: #242424; }
+.table-row-cell:odd { -fx-background-color: #2A2A2A; }
+.table-row-cell:hover { -fx-background-color: rgba(212,168,67,0.1); }
+.text-field, .password-field, .text-area, .combo-box { -fx-background-color: #2E2E2E; -fx-text-fill: #E8E0D4; -fx-border-color: #444; }
+.login-container { -fx-background-color: #242424; }
+.login-form-panel { -fx-background-color: #242424; }
+.login-field { -fx-background-color: #1A1A1A; -fx-text-fill: #E8E0D4; -fx-border-color: #444; }
+.kpi-card { -fx-background-color: #242424; }
+.dash-panel { -fx-background-color: #242424; }
+.card { -fx-background-color: #242424; }
+.settings-section { -fx-background-color: #242424; }

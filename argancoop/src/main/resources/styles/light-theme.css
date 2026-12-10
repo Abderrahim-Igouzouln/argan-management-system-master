@@ -1,0 +1,22 @@
+/* ============================================================
+   ArganCoop — Light Theme Variables
+   ============================================================ */
+.root {
+    -fx-primary:         #C9953C;
+    -fx-primary-dark:    #A67B2E;
+    -fx-primary-light:   #E8C97A;
+    -fx-secondary:       #5A8F5A;
+    -fx-secondary-dark:  #3D6B3D;
+    -fx-bg:              #F5F0E8;
+    -fx-surface:         #FFFFFF;
+    -fx-text:            #2D2D2D;
+    -fx-text-light:      #6B6B6B;
+    -fx-danger:          #C0392B;
+    -fx-success:         #27AE60;
+    -fx-warning:         #F39C12;
+    -fx-info:            #2980B9;
+    -fx-sidebar-bg:      #2C1810;
+    -fx-sidebar-hover:   #3D2317;
+    -fx-radius:          10px;
+    -fx-radius-sm:       6px;
+}

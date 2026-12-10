@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.DashboardController"
+      spacing="20" styleClass="page-view">
+  <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+
+  <!-- Header -->
+  <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-header-row">
+    <VBox spacing="3">
+      <Label fx:id="greetingLabel" text="%dashboard.greeting" styleClass="dash-greeting"/>
+      <Label fx:id="userRoleLabel" text="" styleClass="dash-role-badge"/>
+    </VBox>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="dateLabel" text="" styleClass="dash-date"/>
+    <Button text="%btn.refresh" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    <Button text="%dashboard.quick.report" styleClass="btn-outline-sm" onAction="#handleQuickReport"/>
+    <Button text="%dashboard.quick.new.order" styleClass="btn-primary-sm" onAction="#handleNewOrder"/>
+  </HBox>
+
+  <!-- KPI Cards Row -->
+  <HBox spacing="16" fillHeight="true">
+    <VBox styleClass="kpi-card kpi-gold" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="📦" styleClass="kpi-icon"/>
+      <Label fx:id="kpiProduits" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.total.products" styleClass="kpi-label"/>
+      <Label fx:id="kpiProduitsAlert" text="" styleClass="kpi-sub danger"/>
+    </VBox>
+    <VBox styleClass="kpi-card kpi-green" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="🛒" styleClass="kpi-icon"/>
+      <Label fx:id="kpiCommandes" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.total.orders" styleClass="kpi-label"/>
+      <Label fx:id="kpiCommandesEnAttente" text="" styleClass="kpi-sub warning"/>
+    </VBox>
+    <VBox styleClass="kpi-card kpi-blue" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="👥" styleClass="kpi-icon"/>
+      <Label fx:id="kpiClients" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.total.clients" styleClass="kpi-label"/>
+      <Label fx:id="kpiClientsNew" text="" styleClass="kpi-sub success"/>
+    </VBox>
+    <VBox styleClass="kpi-card kpi-purple" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="💰" styleClass="kpi-icon"/>
+      <Label fx:id="kpiEmployes" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.total.employees.workers" styleClass="kpi-label"/>
+    </VBox>
+    <VBox styleClass="kpi-card kpi-amber" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="🪵" styleClass="kpi-icon"/>
+      <Label fx:id="kpiRevenu" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.revenue.label" styleClass="kpi-label"/>
+    </VBox>
+    <VBox styleClass="kpi-card kpi-red" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+      <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+      <Label text="🌱" styleClass="kpi-icon"/>
+      <Label fx:id="kpiMatieresAlert" text="" styleClass="kpi-value"/>
+      <Label text="%dashboard.materials.alert" styleClass="kpi-label"/>
+    </VBox>
+  </HBox>
+
+  <!-- Revenue Chart Section -->
+  <VBox spacing="10" styleClass="dash-panel">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="8">
+      <Label text="%dashboard.revenue.chart.title" styleClass="dash-panel-title"/>
+    </HBox>
+    <BarChart fx:id="revenueChart" prefHeight="200" animated="false">
+      <xAxis>
+        <CategoryAxis side="BOTTOM" label="%chart.month"/>
+      </xAxis>
+      <yAxis>
+        <NumberAxis side="LEFT" label="%chart.currency"/>
+      </yAxis>
+    </BarChart>
+  </VBox>
+
+  <!-- Tables row -->
+  <HBox spacing="16" VBox.vgrow="ALWAYS">
+    <!-- Recent Orders -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="dash-panel">
+      <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+      <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="%dashboard.recent.orders" styleClass="dash-panel-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="%btn.view.all" styleClass="btn-link" onAction="#handleViewAllOrders"/>
+      </HBox>
+      <TableView fx:id="recentOrdersTable" VBox.vgrow="ALWAYS" prefHeight="280">
+        <columns>
+          <TableColumn fx:id="colOrderNum" text="%table.order.num" prefWidth="100"/>
+          <TableColumn fx:id="colOrderClient" text="%table.order.client" prefWidth="140"/>
+          <TableColumn fx:id="colOrderDate" text="%table.order.date" prefWidth="100"/>
+          <TableColumn fx:id="colOrderTotal" text="%table.order.total" prefWidth="90"/>
+          <TableColumn fx:id="colOrderStatus" text="%table.order.status" prefWidth="110"/>
+        </columns>
+        <placeholder><Label text="%table.order.empty" styleClass="table-placeholder"/></placeholder>
+      </TableView>
+    </VBox>
+    <!-- Stock Alerts + Quick Actions -->
+    <VBox spacing="16" minWidth="320" maxWidth="340">
+      <!-- Stock Alerts -->
+      <VBox spacing="10" VBox.vgrow="SOMETIMES" styleClass="dash-panel">
+        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+          <Label text="%dashboard.stock.alerts" styleClass="dash-panel-title"/>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Label fx:id="alertCountLabel" text="" styleClass="alert-count-badge"/>
+        </HBox>
+        <ScrollPane fitToWidth="true" prefHeight="200" VBox.vgrow="ALWAYS" styleClass="alert-scroll">
+          <VBox fx:id="alertsContainer" spacing="6"/>
+        </ScrollPane>
+      </VBox>
+      <!-- Quick Actions -->
+      <VBox spacing="10" styleClass="dash-panel">
+        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        <Label text="%dashboard.quick.actions" styleClass="dash-panel-title"/>
+        <VBox spacing="8">
+          <Button text="%dashboard.quick.new.product" maxWidth="Infinity" styleClass="quick-action-btn"
+                  onAction="#handleNewProduct"/>
+          <Button text="%dashboard.quick.new.order" maxWidth="Infinity" styleClass="quick-action-btn"
+                  onAction="#handleNewOrder"/>
+          <Button text="%dashboard.quick.new.client" maxWidth="Infinity" styleClass="quick-action-btn"
+                  onAction="#handleNewClient"/>
+          <Button text="%dashboard.quick.report.sales" maxWidth="Infinity" styleClass="quick-action-btn"
+                  onAction="#handleQuickReport"/>
+        </VBox>
+      </VBox>
+    </VBox>
+  </HBox>
+</VBox>

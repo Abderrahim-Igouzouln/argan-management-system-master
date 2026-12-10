@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.ClientController"
+      spacing="0" styleClass="page-view">
+
+  <VBox spacing="14" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.clients" styleClass="page-view-title"/>
+        <Label text="%desc.clients" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.add" styleClass="btn-primary" onAction="#handleAdd"/>
+      <Button text="%btn.edit" styleClass="btn-secondary btn-sm" onAction="#handleEditSelected"/>
+      <Button text="%btn.history" styleClass="btn-outline btn-sm" onAction="#handleViewHistory"/>
+      <Button text="%btn.new.command" styleClass="btn-outline btn-sm" onAction="#handleNewOrderForClient"/>
+      <Button text="%btn.send.email" styleClass="btn-outline btn-sm" onAction="#handleSendReminder"/>
+      <Button text="%btn.credit" styleClass="btn-outline btn-sm" onAction="#handleManageCredit"/>
+      <Button text="%btn.export.pdf" styleClass="btn-outline btn-sm" onAction="#handleExportPdf"/>
+      <Button text="%btn.export.excel" styleClass="btn-outline btn-sm" onAction="#handleExportExcel"/>
+      <Button text="" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+  </VBox>
+
+  <VBox spacing="12" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <HBox spacing="10">
+      <TextField fx:id="searchField" promptText="%search.clients"
+                 HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+      <ComboBox fx:id="typeClientFilter" promptText="%client.placeholder.type" prefWidth="180"/>
+      <Button text="%btn.delete" styleClass="btn-danger btn-sm" onAction="#handleDeleteSelected"/>
+    </HBox>
+
+    <TableView fx:id="clientTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn text="%client.table.nom"       prefWidth="140" minWidth="100"/>
+        <TableColumn text="%client.table.prenom"    prefWidth="120" minWidth="90"/>
+        <TableColumn text="%client.table.telephone" prefWidth="120" minWidth="100"/>
+        <TableColumn text="%client.table.email"     prefWidth="180" minWidth="140"/>
+        <TableColumn text="%client.table.ville"     prefWidth="120" minWidth="90"/>
+        <TableColumn text="%client.table.achats" prefWidth="120" minWidth="100"/>
+        <TableColumn text="%client.table.nb_commandes" prefWidth="100" minWidth="80"/>
+        <TableColumn text="%client.table.derniere_comm" prefWidth="120" minWidth="100"/>
+        <TableColumn text="%client.table.actions"   prefWidth="120" minWidth="100"/>
+      </columns>
+      <placeholder>
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+          <Label text="👥" style="-fx-font-size: 36px;"/>
+          <Label text="%client.empty" styleClass="empty-state-label"/>
+          <Button text="%client.empty.action" styleClass="btn-primary" onAction="#handleAdd"/>
+        </VBox>
+      </placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="status-bar-row">
+      <Label fx:id="statusLabel" text="%client.count" styleClass="status-count-label"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="prevPageBtn" text="◀" styleClass="btn-outline-sm" onAction="#handlePrevPage"/>
+      <Label fx:id="pageLabel" text="%pagination.page" styleClass="pagination-label"/>
+      <Button fx:id="nextPageBtn" text="▶" styleClass="btn-outline-sm" onAction="#handleNextPage"/>
+    </HBox>
+  </VBox>
+</VBox>

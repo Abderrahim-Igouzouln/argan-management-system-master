@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.argancoop.application.controllers.ProduitController"
+      spacing="15" styleClass="form-container" prefWidth="600" maxWidth="600"
+      style="-fx-background-color: white; -fx-background-radius: 10px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+  <HBox alignment="CENTER_LEFT" spacing="10">
+    <Text fx:id="formTitle" text="%produit.form.title" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2D2D2D;"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="" styleClass="btn-close" onAction="#handleCloseForm"
+            style="-fx-background-color: transparent; -fx-text-fill: #6B6B6B; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 4 8;"/>
+  </HBox>
+  <Separator/>
+  <GridPane hgap="10" vgap="10">
+    <columnConstraints>
+      <ColumnConstraints minWidth="150" maxWidth="150"/>
+      <ColumnConstraints minWidth="300" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <Label text="%produit.field.reference" styleClass="form-label"/>
+    <TextField fx:id="referenceField" styleClass="form-control" GridPane.columnIndex="1"/>
+    <Label text="%produit.field.nom_fr" styleClass="form-label" GridPane.rowIndex="1"/>
+    <TextField fx:id="nomFrField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Label text="%produit.field.nom_ar" styleClass="form-label" GridPane.rowIndex="2"/>
+    <TextField fx:id="nomArField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label text="%produit.field.categorie" styleClass="form-label" GridPane.rowIndex="3"/>
+    <ComboBox fx:id="categorieCombo" promptText="%produit.placeholder.categorie" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="3">
+    </ComboBox>
+    <Label text="%produit.field.prix_vente" styleClass="form-label" GridPane.rowIndex="4"/>
+    <TextField fx:id="prixVenteField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    <Label text="%produit.field.prix_revient" styleClass="form-label" GridPane.rowIndex="5"/>
+    <TextField fx:id="prixRevientField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    <Label text="%produit.field.stock_actuel" styleClass="form-label" GridPane.rowIndex="6"/>
+    <TextField fx:id="stockActuelField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    <Label text="%produit.field.stock_minimum" styleClass="form-label" GridPane.rowIndex="7"/>
+    <TextField fx:id="stockMinimumField" styleClass="form-control" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    <Label text="%produit.field.unite" styleClass="form-label" GridPane.rowIndex="8"/>
+    <ComboBox fx:id="uniteCombo" promptText="%produit.placeholder.unite" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="8">
+    </ComboBox>
+    <Label text="%produit.field.description" styleClass="form-label" GridPane.rowIndex="9"/>
+    <TextArea fx:id="descriptionField" styleClass="form-control" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+  </GridPane>
+  <Separator/>
+  <HBox alignment="CENTER_RIGHT" spacing="10">
+    <Button text="%btn.cancel" styleClass="btn, btn-outline" onAction="#handleCloseForm"/>
+    <Button text="%btn.save" styleClass="btn, btn-primary" onAction="#handleSaveForm"/>
+  </HBox>
+</VBox>

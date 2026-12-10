@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ma.argancoop.application.controllers.LoginController"
+           styleClass="login-root">
+  <VBox alignment="CENTER" spacing="0" maxWidth="900" maxHeight="580" styleClass="login-container">
+    <HBox alignment="TOP_LEFT" spacing="0" VBox.vgrow="ALWAYS">
+      <VBox styleClass="login-brand-panel" alignment="CENTER" spacing="20"
+            minWidth="380" prefWidth="380">
+        <padding><Insets top="60" right="50" bottom="60" left="50"/></padding>
+        <Label text="🌿" styleClass="login-brand-icon"/>
+        <Label text="%app.brand" styleClass="login-brand-title"/>
+        <Label text="%app.subtitle" styleClass="login-brand-subtitle" wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS" minHeight="30"/>
+        <Label text="%app.tagline"
+               styleClass="login-brand-tagline" wrapText="true"/>
+      </VBox>
+      <VBox styleClass="login-form-panel" alignment="CENTER" spacing="20"
+            HBox.hgrow="ALWAYS">
+        <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+        <VBox spacing="6">
+          <Label text="%login.title" styleClass="login-form-title"/>
+          <Label text="%login.subtitle"
+                 styleClass="login-form-subtitle" wrapText="true"/>
+        </VBox>
+        <VBox spacing="4">
+          <Label text="%login.username" styleClass="login-field-label"/>
+          <TextField fx:id="usernameField" promptText="%login.username" styleClass="login-field"
+                     onAction="#handleLogin"/>
+        </VBox>
+        <VBox spacing="4">
+          <Label text="%login.password" styleClass="login-field-label"/>
+          <StackPane>
+            <PasswordField fx:id="passwordField" promptText="🔒🔒🔒🔒" styleClass="login-field"
+                           onAction="#handleLogin"/>
+            <Button fx:id="togglePassBtn" text="👁" styleClass="btn-eye"
+                    onAction="#handleTogglePassword" StackPane.alignment="CENTER_RIGHT">
+              <StackPane.margin><Insets right="8"/></StackPane.margin>
+            </Button>
+          </StackPane>
+        </VBox>
+        <Label fx:id="errorLabel" styleClass="login-error-label" managed="false" visible="false"
+               wrapText="true"/>
+        <Label fx:id="capsLockWarning" text="%login.capslock"
+                styleClass="login-error-label" managed="false" visible="false"/>
+        <Label fx:id="attemptsLabel" styleClass="login-attempts-label"
+               managed="false" visible="false"/>
+        <Button fx:id="loginButton" text="%login.submit" onAction="#handleLogin"
+                maxWidth="Infinity" styleClass="login-submit-btn"/>
+        <Hyperlink text="%login.forgot" onAction="#handleForgotPassword"
+                   styleClass="login-forgot-link" alignment="CENTER"/>
+        <HBox alignment="CENTER" spacing="10">
+          <Label text="%login.lang" styleClass="login-field-label"/>
+          <Button text="%login.french" styleClass="btn-lang-sm btn-lang-active" onAction="#switchFr"/>
+          <Button text="%login.arabic" styleClass="btn-lang-sm" onAction="#switchAr"/>
+        </HBox>
+        <Label text="%login.confidential" styleClass="login-version-label"/>
+      </VBox>
+    </HBox>
+  </VBox>
+</StackPane>

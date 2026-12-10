@@ -1,0 +1,20 @@
+CREATE TABLE clients (
+    id UUID PRIMARY KEY ,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100),
+    raison_sociale VARCHAR(200),
+    type_client VARCHAR(20) NOT NULL DEFAULT 'PARTICULIER',
+    telephone VARCHAR(20),
+    email VARCHAR(150),
+    adresse TEXT,
+    ville VARCHAR(100),
+    pays VARCHAR(100) DEFAULT 'Maroc',
+    total_achats DECIMAL(12,2) NOT NULL DEFAULT 0,
+    nombre_commandes INT NOT NULL DEFAULT 0,
+    premier_achat TIMESTAMP,
+    dernier_achat TIMESTAMP,
+    notes TEXT,
+    actif BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP
+);

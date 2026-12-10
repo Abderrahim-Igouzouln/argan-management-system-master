@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.SettingsController"
+      spacing="0" styleClass="page-view">
+
+  <fx:define>
+    <ToggleGroup fx:id="themeToggleGroup"/>
+  </fx:define>
+
+  <VBox spacing="6" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.parametres" styleClass="page-view-title"/>
+        <Label text="%desc.parametres" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.save" styleClass="btn-primary" onAction="#handleSave"/>
+      <Button text="%btn.reset" styleClass="btn-outline" onAction="#handleReset"/>
+    </HBox>
+  </VBox>
+
+  <VBox spacing="16" VBox.vgrow="ALWAYS" styleClass="page-content">
+
+    <!-- Coopérative Info -->
+    <VBox styleClass="settings-section" spacing="12">
+      <Label text="%settings.coop.info" styleClass="settings-section-title"/>
+      <GridPane hgap="16" vgap="10" styleClass="form-grid">
+        <columnConstraints>
+          <ColumnConstraints minWidth="180" maxWidth="180"/>
+          <ColumnConstraints hgrow="ALWAYS"/>
+          <ColumnConstraints minWidth="180" maxWidth="180"/>
+          <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="%settings.field.coop_name" styleClass="form-label"/>
+        <TextField fx:id="coopNameField" promptText="%settings.placeholder.coop_name" GridPane.columnIndex="1"/>
+        <Label text="%settings.field.coop_phone" styleClass="form-label" GridPane.columnIndex="2"/>
+        <TextField fx:id="coopPhoneField" promptText="%settings.placeholder.coop_phone" GridPane.columnIndex="3"/>
+        <Label text="%settings.field.coop_address" styleClass="form-label" GridPane.rowIndex="1"/>
+        <TextField fx:id="coopAddressField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="%settings.field.coop_city" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="coopCityField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="%settings.field.coop_email" styleClass="form-label" GridPane.rowIndex="2"/>
+        <TextField fx:id="coopEmailField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="%settings.field.coop_ice" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="coopIceField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+      </GridPane>
+    </VBox>
+
+    <!-- Affichage et langue -->
+    <HBox spacing="16">
+      <VBox styleClass="settings-section" spacing="12" HBox.hgrow="ALWAYS">
+        <Label text="%settings.display" styleClass="settings-section-title"/>
+        <VBox spacing="10">
+          <HBox spacing="16" alignment="CENTER_LEFT">
+            <Label text="%settings.field.theme" styleClass="form-label" minWidth="120"/>
+            <RadioButton text="%settings.theme.light" toggleGroup="$themeToggleGroup" fx:id="themeLightBtn"
+                         onAction="#handleThemeLight"/>
+            <RadioButton text="%settings.theme.dark" toggleGroup="$themeToggleGroup" fx:id="themeDarkBtn"
+                         onAction="#handleThemeDark"/>
+          </HBox>
+          <HBox spacing="16" alignment="CENTER_LEFT">
+            <Label text="%settings.field.lang" styleClass="form-label" minWidth="120"/>
+            <Button text="%settings.lang.fr" styleClass="btn-outline btn-sm" onAction="#handleLangFr"/>
+            <Button text="العربية" styleClass="btn-outline btn-sm" onAction="#handleLangAr"/>
+          </HBox>
+        </VBox>
+      </VBox>
+
+      <VBox styleClass="settings-section" spacing="12" HBox.hgrow="ALWAYS">
+        <Label text="%settings.billing" styleClass="settings-section-title"/>
+        <VBox spacing="10">
+          <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="%settings.field.currency" styleClass="form-label" minWidth="120"/>
+            <ComboBox fx:id="currencyCombo" prefWidth="160">
+            </ComboBox>
+          </HBox>
+          <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="%settings.field.default_tva" styleClass="form-label" minWidth="120"/>
+            <TextField fx:id="defaultTvaField" text="20" prefWidth="80"/>
+          </HBox>
+        </VBox>
+      </VBox>
+    </HBox>
+
+    <!-- Mot de passe -->
+    <VBox styleClass="settings-section" spacing="12">
+      <Label text="%settings.security" styleClass="settings-section-title"/>
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="%settings.field.old_password" styleClass="form-label" minWidth="180"/>
+        <PasswordField fx:id="oldPasswordField" prefWidth="250"/>
+      </HBox>
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="%settings.field.new_password" styleClass="form-label" minWidth="180"/>
+        <PasswordField fx:id="newPasswordField" prefWidth="250"/>
+      </HBox>
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="%settings.field.confirm_password" styleClass="form-label" minWidth="180"/>
+        <PasswordField fx:id="confirmPasswordField" prefWidth="250"/>
+        <Button text="%settings.btn.change_password" styleClass="btn-secondary" onAction="#handleChangePassword"/>
+      </HBox>
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Button text="%settings.btn.enable_2fa" styleClass="btn-outline btn-sm" onAction="#handleEnable2FA"/>
+      </HBox>
+    </VBox>
+
+    <!-- Sauvegarde -->
+    <VBox styleClass="settings-section" spacing="12">
+      <Label text="%settings.backup" styleClass="settings-section-title"/>
+      <HBox spacing="14" alignment="CENTER_LEFT">
+        <Label text="%settings.field.backup_path" styleClass="form-label" minWidth="180"/>
+        <TextField fx:id="backupPathField" HBox.hgrow="ALWAYS" promptText="%settings.placeholder.backup_path"/>
+        <Button text="%settings.btn.browse" styleClass="btn-outline btn-sm" onAction="#handleBrowseBackupPath"/>
+      </HBox>
+      <HBox spacing="10">
+        <Button text="%settings.btn.backup_now" styleClass="btn-primary" onAction="#handleBackupNow"/>
+        <Button text="%settings.btn.restore" styleClass="btn-outline" onAction="#handleRestoreBackup"/>
+        <Label fx:id="backupStatusLabel" text="" styleClass="form-label"/>
+      </HBox>
+    </VBox>
+
+    <!-- About -->
+    <VBox styleClass="settings-section" spacing="8">
+      <Label text="%settings.about" styleClass="settings-section-title"/>
+      <Label text="%settings.about.text"
+             styleClass="form-label"/>
+      <Label text="Architecture : Java 21 + JavaFX 21 + Spring Boot 3 | Feature-Driven Clean Architecture"
+             styleClass="form-label"/>
+      <Label text="%settings.about.copyright" styleClass="form-label"/>
+    </VBox>
+  </VBox>
+</VBox>

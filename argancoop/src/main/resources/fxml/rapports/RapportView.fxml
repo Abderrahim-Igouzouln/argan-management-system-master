@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.RapportController"
+      spacing="0" styleClass="page-view">
+
+  <VBox spacing="14" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.rapports" styleClass="page-view-title"/>
+        <Label text="%desc.rapports" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%rapport.btn.generate" styleClass="btn-primary" onAction="#handleGenerateReport"/>
+      <Button text="%btn.export.pdf" styleClass="btn-outline btn-sm" onAction="#handleExportPdf"/>
+      <Button text="%btn.export.excel" styleClass="btn-outline btn-sm" onAction="#handleExportExcel"/>
+      <Button text="🖨️" styleClass="btn-outline-sm" onAction="#handlePrintReport"/>
+    </HBox>
+  </VBox>
+
+  <VBox spacing="14" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <!-- Filters row -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="card">
+      <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+      <Label text="%rapport.label.type" styleClass="form-label"/>
+      <ComboBox fx:id="reportTypeCombo" prefWidth="200">
+      </ComboBox>
+      <Label text="%rapport.label.from" styleClass="form-label"/>
+      <DatePicker fx:id="dateFromPicker" prefWidth="140"/>
+      <Label text="%rapport.label.to" styleClass="form-label"/>
+      <DatePicker fx:id="dateToPicker" prefWidth="140"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%rapport.btn.refresh" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- KPI summary -->
+    <HBox spacing="14">
+      <VBox styleClass="kpi-card kpi-gold" spacing="6" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <Label text="💰" styleClass="kpi-icon"/>
+        <Label fx:id="totalLabel" text="0.00 MAD" styleClass="kpi-value"/>
+        <Label text="%rapport.label.total" styleClass="kpi-label"/>
+      </VBox>
+      <VBox styleClass="kpi-card kpi-blue" spacing="6" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <Label text="📊" styleClass="kpi-icon"/>
+        <Label fx:id="countLabel" text="0" styleClass="kpi-value"/>
+        <Label text="%rapport.label.count" styleClass="kpi-label"/>
+      </VBox>
+      <VBox styleClass="kpi-card kpi-green" spacing="6" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <Label text="📈" styleClass="kpi-icon"/>
+        <Label fx:id="averageLabel" text="—" styleClass="kpi-value"/>
+        <Label text="%rapport.label.period" styleClass="kpi-label"/>
+      </VBox>
+    </HBox>
+
+    <!-- Data table -->
+    <TableView fx:id="reportTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn text="%rapport.table.period"   prefWidth="150"/>
+        <TableColumn text="%rapport.table.designation"    prefWidth="220"/>
+        <TableColumn text="%rapport.table.montant"  prefWidth="130"/>
+        <TableColumn text="%rapport.table.qty"       prefWidth="100"/>
+        <TableColumn text="%rapport.table.status"  prefWidth="130"/>
+      </columns>
+      <placeholder>
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+          <Label text="📊" style="-fx-font-size: 36px;"/>
+          <Label text="%rapport.empty"
+                 style="-fx-text-fill: gray; -fx-font-style: italic;"/>
+        </VBox>
+      </placeholder>
+    </TableView>
+  </VBox>
+</VBox>

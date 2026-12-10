@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.TravailleurController"
+      spacing="0" styleClass="page-view">
+
+  <VBox spacing="14" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.travailleurs" styleClass="page-view-title"/>
+        <Label text="%desc.travailleurs" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.add" styleClass="btn-primary" onAction="#handleAdd"/>
+      <Button text="%btn.edit" styleClass="btn-secondary btn-sm" onAction="#handleEditSelected"/>
+      <Button text="%btn.presence" styleClass="btn-success btn-sm" onAction="#handlePresence"/>
+      <Button text="%btn.calc.salary" styleClass="btn-outline btn-sm" onAction="#handleCalculateSalary"/>
+      <Button text="%btn.month.sheet" styleClass="btn-outline btn-sm" onAction="#handleMonthlySheet"/>
+      <Button text="%btn.mark.paid" styleClass="btn-success btn-sm" onAction="#handleMarkPaid"/>
+      <Button text="%btn.payments" styleClass="btn-outline btn-sm" onAction="#handlePaymentHistory"/>
+      <Button text="%btn.export.pdf" styleClass="btn-outline btn-sm" onAction="#handleExportPdf"/>
+      <Button text="%btn.export.excel" styleClass="btn-outline btn-sm" onAction="#handleExportExcel"/>
+      <Button text="" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+  </VBox>
+
+  <VBox spacing="12" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <HBox spacing="10">
+      <TextField fx:id="searchField" promptText="%search.travailleurs"
+                 HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+      <Button text="%btn.delete" styleClass="btn-danger btn-sm" onAction="#handleDeleteSelected"/>
+    </HBox>
+
+    <TableView fx:id="travailleurTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn text="%travailleur.table.nom"             prefWidth="130" minWidth="100"/>
+        <TableColumn text="%travailleur.table.prenom"          prefWidth="120" minWidth="90"/>
+        <TableColumn text="%travailleur.table.cin"             prefWidth="90"  minWidth="80"/>
+        <TableColumn text="%travailleur.table.telephone"       prefWidth="120" minWidth="100"/>
+        <TableColumn text="%travailleur.table.taux" prefWidth="130" minWidth="110"/>
+        <TableColumn text="%travailleur.table.jours" prefWidth="100" minWidth="80"/>
+        <TableColumn text="%travailleur.table.total" prefWidth="110" minWidth="80"/>
+        <TableColumn text="%travailleur.table.statut"          prefWidth="90"  minWidth="80"/>
+        <TableColumn text="%travailleur.table.actions"         prefWidth="160" minWidth="140"/>
+      </columns>
+      <placeholder>
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+          <Label text="👷" style="-fx-font-size: 36px;"/>
+          <Label text="%travailleur.empty" styleClass="empty-state-label"/>
+          <Button text="%travailleur.empty.action" styleClass="btn-primary" onAction="#handleAdd"/>
+        </VBox>
+      </placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="status-bar-row">
+      <Label fx:id="statusLabel" text="%travailleur.count" styleClass="status-count-label"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="prevPageBtn" text="◀" styleClass="btn-outline-sm" onAction="#handlePrevPage"/>
+      <Label fx:id="pageLabel" text="%pagination.page" styleClass="pagination-label"/>
+      <Button fx:id="nextPageBtn" text="▶" styleClass="btn-outline-sm" onAction="#handleNextPage"/>
+      <Label fx:id="masseSalarialeLabel" text="" styleClass="status-total-label"/>
+    </HBox>
+  </VBox>
+</VBox>

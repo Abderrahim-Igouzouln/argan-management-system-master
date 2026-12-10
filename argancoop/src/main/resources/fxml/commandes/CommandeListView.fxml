@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.CommandeController"
+      spacing="0" styleClass="page-view">
+
+  <!-- Page Header -->
+  <VBox spacing="16" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.commandes" styleClass="page-view-title"/>
+        <Label text="%desc.commandes" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <!-- Primary actions -->
+      <Button text="%commande.btn.new" styleClass="btn-primary" onAction="#handleNew"/>
+      <Button text="%btn.export.excel" styleClass="btn-outline" onAction="#handleExportExcel"/>
+      <Button text="%btn.refresh" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- Status quick filter pills -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+      <Button text="%commande.filter.all" styleClass="filter-pill filter-pill-active" onAction="#filterAll"
+              fx:id="filterAllBtn"/>
+      <Button text="%commande.filter.en_attente" styleClass="filter-pill" onAction="#filterEnAttente"/>
+      <Button text="%commande.filter.confirmee" styleClass="filter-pill" onAction="#filterConfirmee"/>
+      <Button text="%commande.filter.en_preparation" styleClass="filter-pill" onAction="#filterEnPreparation"/>
+      <Button text="%commande.filter.prete" styleClass="filter-pill" onAction="#filterPrete"/>
+      <Button text="%commande.filter.livree" styleClass="filter-pill" onAction="#filterLivree"/>
+      <Button text="%commande.filter.annulee" styleClass="filter-pill" onAction="#filterAnnulee"/>
+    </HBox>
+  </VBox>
+
+  <!-- Page Content -->
+  <VBox spacing="14" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <!-- Search + context actions -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+      <TextField fx:id="searchField" promptText="%search.commandes"
+                 HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+      <ComboBox fx:id="statusFilter" promptText="%commande.placeholder.statut" prefWidth="180">
+      </ComboBox>
+    </HBox>
+
+    <!-- Context action bar (selection-based) -->
+    <HBox spacing="8" alignment="CENTER_LEFT" fx:id="selectionActionsBar">
+      <Label text="%commande.selection_action" styleClass="form-label"/>
+      <Button text="%commande.btn.confirm" styleClass="btn-success btn-sm" onAction="#handleConfirm"/>
+      <Button text="%commande.btn.prepare" styleClass="btn-secondary btn-sm" onAction="#handleMarkPreparing"/>
+      <Button text="%commande.btn.ready" styleClass="btn-secondary btn-sm" onAction="#handleMarkReady"/>
+      <Button text="%commande.btn.deliver" styleClass="btn-secondary btn-sm" onAction="#handleMarkDelivered"/>
+      <Button text="%commande.btn.cancel" styleClass="btn-danger btn-sm" onAction="#handleCancel"/>
+      <Button text="%commande.btn.invoice" styleClass="btn-outline btn-sm" onAction="#handleGenerateInvoice"/>
+      <Button text="%commande.btn.delivery_note" styleClass="btn-outline btn-sm" onAction="#handlePrintDelivery"/>
+      <Button text="%commande.btn.email" styleClass="btn-outline btn-sm" onAction="#handleEmailInvoice"/>
+      <Button text="%commande.btn.duplicate" styleClass="btn-outline btn-sm" onAction="#handleDuplicate"/>
+      <Button text="%commande.btn.detail" styleClass="btn-outline btn-sm" onAction="#handleViewDetail"/>
+    </HBox>
+
+    <!-- Commandes Table -->
+    <TableView fx:id="commandeTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn fx:id="colNum"       text="%commande.table.numero"    prefWidth="120" minWidth="100"/>
+        <TableColumn fx:id="colClient"    text="%commande.table.client"         prefWidth="160" minWidth="130"/>
+        <TableColumn fx:id="colDate"      text="%commande.table.date"  prefWidth="120" minWidth="100"/>
+        <TableColumn fx:id="colDateLiv"   text="%commande.table.date_livraison" prefWidth="110" minWidth="80"/>
+        <TableColumn fx:id="colNbLignes"  text="%commande.table.articles"       prefWidth="70"  minWidth="60"/>
+        <TableColumn fx:id="colPaiement"  text="%commande.table.paiement"       prefWidth="100" minWidth="80"/>
+        <TableColumn fx:id="colTotal"     text="%commande.table.total"    prefWidth="110" minWidth="90"/>
+        <TableColumn fx:id="colStatut"    text="%commande.table.statut"         prefWidth="120" minWidth="110"/>
+        <TableColumn fx:id="colActions"   text="%commande.table.actions"        prefWidth="220" minWidth="180"/>
+      </columns>
+      <placeholder>
+        <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+          <Label text="📋" style="-fx-font-size: 36px;"/>
+          <Label text="%commande.empty" styleClass="empty-state-label"/>
+          <Button text="%commande.empty.action" styleClass="btn-primary" onAction="#handleNew"/>
+        </VBox>
+      </placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="status-bar-row">
+      <Label fx:id="countLabel" text="%commande.count" styleClass="status-count-label"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="prevPageBtn" text="◀" styleClass="btn-outline-sm" onAction="#handlePrevPage"/>
+      <Label fx:id="pageLabel" text="%pagination.page" styleClass="pagination-label"/>
+      <Button fx:id="nextPageBtn" text="▶" styleClass="btn-outline-sm" onAction="#handleNextPage"/>
+      <Label fx:id="totalRevLabel" text="" styleClass="status-total-label"/>
+    </HBox>
+  </VBox>
+</VBox>

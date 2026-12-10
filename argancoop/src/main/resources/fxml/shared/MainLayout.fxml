@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.argancoop.application.controllers.MainLayoutController"
+            styleClass="main-layout">
+  <top>
+    <HBox fx:id="topBar" styleClass="top-bar" alignment="CENTER_LEFT" spacing="0">
+      <padding><Insets left="0" right="20" top="0" bottom="0"/></padding>
+      <!-- Sidebar logo area aligns with sidebar width -->
+      <HBox styleClass="top-bar-brand" minWidth="250" maxWidth="250" alignment="CENTER_LEFT">
+        <padding><Insets left="20" right="20" top="10" bottom="10"/></padding>
+        <Label text="%main.title" styleClass="top-bar-logo"/>
+      </HBox>
+      <!-- Page title breadcrumb -->
+      <Label fx:id="pageTitleLabel" text="" styleClass="top-bar-page-title" HBox.hgrow="ALWAYS"/>
+      <!-- Right side controls -->
+      <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Label fx:id="userInfoLabel" styleClass="top-bar-user"/>
+        <Label fx:id="userRoleLabel" styleClass="top-bar-role-badge"/>
+        <Button fx:id="languageToggleBtn" text="FR" styleClass="btn-lang" onAction="#toggleLanguage"/>
+        <Button fx:id="notifBtn" text="🔔" styleClass="btn-icon" onAction="#handleNotifications"/>
+        <Button fx:id="logoutBtn" text="⏻" styleClass="btn-icon btn-icon-danger" onAction="#handleLogout"/>
+      </HBox>
+    </HBox>
+  </top>
+  <left>
+    <VBox fx:id="sidebar" styleClass="sidebar" minWidth="250" maxWidth="250"/>
+  </left>
+  <center>
+    <ScrollPane fx:id="scrollPane" fitToWidth="true" fitToHeight="false"
+                styleClass="content-scroll" hbarPolicy="NEVER">
+      <VBox fx:id="contentArea" styleClass="content-area"/>
+    </ScrollPane>
+  </center>
+</BorderPane>

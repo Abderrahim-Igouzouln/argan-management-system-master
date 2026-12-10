@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.argancoop.application.controllers.TravailleurController"
+      spacing="15" styleClass="form-container" prefWidth="800" maxWidth="800"
+      style="-fx-background-color: white; -fx-background-radius: 10px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+  <HBox alignment="CENTER_LEFT" spacing="10">
+    <Text text="%presence.title" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2D2D2D;"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="" styleClass="btn-close" onAction="#handleCloseForm"
+            style="-fx-background-color: transparent; -fx-text-fill: #6B6B6B; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 4 8;"/>
+  </HBox>
+  <Separator/>
+  <HBox spacing="15" alignment="CENTER_LEFT">
+    <Label text="%presence.field.date" styleClass="form-label"/>
+    <DatePicker fx:id="datePicker" styleClass="form-control" prefWidth="200"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="%presence.btn.save" styleClass="btn, btn-primary" onAction="#handleSavePresence"/>
+    <Button text="%presence.btn.export" styleClass="btn, btn-secondary" onAction="#handleExport"/>
+  </HBox>
+  <VBox VBox.vgrow="ALWAYS">
+    <TableView fx:id="presenceTable" VBox.vgrow="ALWAYS" prefHeight="400">
+      <columns>
+        <TableColumn text="%presence.table.travailleur" prefWidth="180"/>
+        <TableColumn text="%presence.table.date" prefWidth="120"/>
+        <TableColumn text="%presence.table.arrivee" prefWidth="130"/>
+        <TableColumn text="%presence.table.depart" prefWidth="130"/>
+        <TableColumn text="%presence.table.heures" prefWidth="80"/>
+        <TableColumn text="%presence.table.statut" prefWidth="120"/>
+      </columns>
+    </TableView>
+  </VBox>
+  <Separator/>
+  <HBox alignment="CENTER_RIGHT" spacing="10">
+    <Button text="%presence.btn.close" styleClass="btn, btn-outline" onAction="#handleCloseForm"/>
+  </HBox>
+</VBox>

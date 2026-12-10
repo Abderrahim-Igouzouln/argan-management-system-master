@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ma.argancoop.application.controllers.CommandeController"
+      spacing="15" styleClass="form-container" prefWidth="800" maxWidth="800"
+      style="-fx-background-color: white; -fx-background-radius: 10px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+  <HBox alignment="CENTER_LEFT" spacing="10">
+    <Text text="%detail.title" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2D2D2D;"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="" styleClass="btn-close" onAction="#handleCloseForm"
+            style="-fx-background-color: transparent; -fx-text-fill: #6B6B6B; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 4 8;"/>
+  </HBox>
+  <Separator/>
+  <HBox spacing="20" alignment="CENTER_LEFT">
+    <VBox spacing="5">
+      <HBox spacing="5"><Label text="%detail.field.numero" style="-fx-font-weight: bold; -fx-text-fill: #6B6B6B;"/><Label fx:id="numeroLabel" text="-" style="-fx-text-fill: #2D2D2D;"/></HBox>
+      <HBox spacing="5"><Label text="%detail.field.client" style="-fx-font-weight: bold; -fx-text-fill: #6B6B6B;"/><Label fx:id="clientLabel" text="-" style="-fx-text-fill: #2D2D2D;"/></HBox>
+    </VBox>
+    <VBox spacing="5">
+      <HBox spacing="5"><Label text="%detail.field.date" style="-fx-font-weight: bold; -fx-text-fill: #6B6B6B;"/><Label fx:id="dateLabel" text="-" style="-fx-text-fill: #2D2D2D;"/></HBox>
+      <HBox spacing="5"><Label text="%detail.field.statut" style="-fx-font-weight: bold; -fx-text-fill: #6B6B6B;"/><Label fx:id="statutLabel" text="-" styleClass="status-badge"/></HBox>
+    </VBox>
+    <Region HBox.hgrow="ALWAYS"/>
+  </HBox>
+  <Separator/>
+  <VBox VBox.vgrow="ALWAYS">
+    <TableView fx:id="lignesTable" VBox.vgrow="ALWAYS" prefHeight="250">
+      <columns>
+        <TableColumn text="%detail.table.produit" prefWidth="200"/>
+        <TableColumn text="%detail.table.quantite" prefWidth="100"/>
+        <TableColumn text="%detail.table.prix_unitaire" prefWidth="130"/>
+        <TableColumn text="%detail.table.sous_total" prefWidth="130"/>
+      </columns>
+    </TableView>
+  </VBox>
+  <Separator/>
+  <GridPane hgap="10" vgap="5" maxWidth="400" alignment="CENTER_RIGHT" style="-fx-padding: 0 0 0 auto;">
+    <columnConstraints>
+      <ColumnConstraints minWidth="150"/>
+      <ColumnConstraints minWidth="150" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <Label text="%detail.label.remise" style="-fx-text-fill: #6B6B6B;"/>
+    <Label fx:id="remiseLabel" text="-" GridPane.columnIndex="1" style="-fx-text-fill: #2D2D2D;"/>
+    <Label text="%detail.label.shipping" style="-fx-text-fill: #6B6B6B;" GridPane.rowIndex="1"/>
+    <Label fx:id="fraisLivraisonLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-text-fill: #2D2D2D;"/>
+    <Label text="%detail.label.tva" style="-fx-text-fill: #6B6B6B;" GridPane.rowIndex="2"/>
+    <Label fx:id="tvaLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #2D2D2D;"/>
+    <Label text="%detail.label.total" style="-fx-font-weight: bold; -fx-text-fill: #2D2D2D;" GridPane.rowIndex="3"/>
+    <Label fx:id="totalLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-font-weight: bold; -fx-text-fill: #C9953C; -fx-font-size: 16px;"/>
+  </GridPane>
+  <Separator/>
+  <HBox alignment="CENTER" spacing="8">
+    <Button text="%detail.btn.confirm" styleClass="btn, btn-primary" onAction="#handleConfirmCommande"/>
+    <Button text="%detail.btn.prepare" styleClass="btn, btn-secondary" onAction="#handleMarquerPreparee"/>
+    <Button text="%detail.btn.ready" styleClass="btn, btn-secondary" onAction="#handleMarquerPrete"/>
+    <Button text="%detail.btn.deliver" styleClass="btn, btn-primary" onAction="#handleMarquerLivree"/>
+    <Button text="%detail.btn.cancel" styleClass="btn, btn-danger" onAction="#handleAnnulerCommande"/>
+    <Button text="%detail.btn.invoice" styleClass="btn, btn-outline" onAction="#handleExportPdf"/>
+    <Button text="%detail.btn.export" styleClass="btn, btn-outline" onAction="#handleExportExcel"/>
+  </HBox>
+</VBox>

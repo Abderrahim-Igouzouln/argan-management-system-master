@@ -1,0 +1,59 @@
+# =============================================================================
+# ArganCoop — .gitignore
+# =============================================================================
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+dependency-reduced-pom.xml
+
+# Environnement & Secrets
+.env
+!/.env.example
+*.pem
+!**/src/main/resources/keys/*.pem
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.prefs
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Base de données H2 (données locales)
+~/.argancoop/
+*.mv.db
+*.mv.db.enc
+*.trace.db
+
+# Logs applicatifs
+logs/
+*.log
+
+# Distribution
+/dist/
+/native/
+*.msi
+*.exe
+*.dmg
+*.deb
+*.rpm
+
+# Build
+*.class
+*.tmp
+*.temp

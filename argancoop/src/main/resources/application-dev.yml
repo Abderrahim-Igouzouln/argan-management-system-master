@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:${user.home}/.argancoop/data/cooperative-dev
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 600000
+      pool-name: ArganCoopPool
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 25
+          fetch_size: 50
+        order_inserts: true
+        order_updates: true
+        batch_versioned_data: true
+        default_batch_fetch_size: 20
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+logging:
+  level:
+    ma.argancoop: DEBUG
+    org.springframework.security: DEBUG
+
+jwt:
+  secret: DevSecretKeyForLocalDevelopmentOnly1234567890123456

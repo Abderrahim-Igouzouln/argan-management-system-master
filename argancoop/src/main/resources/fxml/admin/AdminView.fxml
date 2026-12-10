@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.AdminController"
+      spacing="0" styleClass="page-view">
+
+  <VBox spacing="6" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.admin" styleClass="page-view-title"/>
+        <Label text="%desc.admin" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.refresh" styleClass="btn-outline-sm" onAction="#handleRefresh"/>
+    </HBox>
+  </VBox>
+
+  <VBox styleClass="page-content" VBox.vgrow="ALWAYS">
+    <TabPane VBox.vgrow="ALWAYS">
+
+      <!-- Tab 1 : Utilisateurs -->
+      <Tab text="%admin.tab.users" closable="false">
+        <VBox spacing="12" style="-fx-padding: 16;">
+          <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="%search.users"
+                       HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+            <Button text="%btn.add" styleClass="btn-primary" onAction="#handleAddUser"/>
+            <Button text="%btn.edit" styleClass="btn-secondary btn-sm" onAction="#handleEditUser"/>
+            <Button text="%btn.toggle.status" styleClass="btn-secondary btn-sm" onAction="#handleToggleUserStatus"/>
+            <Button text="%btn.reset.password" styleClass="btn-outline btn-sm" onAction="#handleResetPassword"/>
+            <Button text="%btn.delete" styleClass="btn-danger btn-sm" onAction="#handleDeleteUser"/>
+          </HBox>
+          <TableView fx:id="userTable" VBox.vgrow="ALWAYS" prefHeight="400" styleClass="card">
+            <columns>
+              <TableColumn fx:id="colUsername"  text="%admin.table.username" prefWidth="150"/>
+              <TableColumn fx:id="colEmail"     text="%admin.table.email"              prefWidth="200"/>
+              <TableColumn fx:id="colRole"      text="%admin.table.role"               prefWidth="130"/>
+              <TableColumn fx:id="colEnabled"   text="%admin.table.status"             prefWidth="90"/>
+              <TableColumn fx:id="colLastLogin" text="%admin.table.last_login" prefWidth="160"/>
+              <TableColumn text="%admin.table.actions"        prefWidth="130"/>
+            </columns>
+            <placeholder>
+              <Label text="%admin.empty.users" styleClass="empty-state-label"/>
+            </placeholder>
+          </TableView>
+        </VBox>
+      </Tab>
+
+      <!-- Tab 2 : Journal d'activité -->
+      <Tab text="%admin.tab.audit" closable="false">
+        <VBox spacing="12" style="-fx-padding: 16;">
+          <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="auditSearchField" promptText="%search.logs"
+                       HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+            <DatePicker fx:id="auditDateFromPicker" prefWidth="140"/>
+            <DatePicker fx:id="auditDateToPicker" prefWidth="140"/>
+            <Button text="%btn.filter" styleClass="btn-outline btn-sm" onAction="#handleFilterAuditLogs"/>
+            <Button text="%btn.export" styleClass="btn-outline btn-sm" onAction="#handleExportAuditPdf"/>
+          </HBox>
+          <TableView fx:id="activityTable" VBox.vgrow="ALWAYS" prefHeight="400" styleClass="card">
+            <columns>
+              <TableColumn fx:id="colTimestamp" text="%audit.table.date"  prefWidth="140"/>
+              <TableColumn fx:id="colUser"      text="%audit.table.user"   prefWidth="120"/>
+              <TableColumn fx:id="colAuditRole"      text="%audit.table.role"          prefWidth="100"/>
+              <TableColumn fx:id="colIp"        text="%audit.table.ip"            prefWidth="110"/>
+              <TableColumn fx:id="colAction"    text="%audit.table.action"        prefWidth="120"/>
+              <TableColumn fx:id="colEntity"    text="%audit.table.entity"        prefWidth="110"/>
+              <TableColumn fx:id="colDetails"   text="%audit.table.details"       prefWidth="260"/>
+            </columns>
+            <placeholder>
+              <Label text="%audit.empty" styleClass="empty-state-label"/>
+            </placeholder>
+          </TableView>
+        </VBox>
+      </Tab>
+
+      <!-- Tab 3 : Statistiques système -->
+      <Tab text="%admin.tab.stats" closable="false">
+        <VBox spacing="16" style="-fx-padding: 16;">
+          <HBox spacing="16">
+            <VBox styleClass="kpi-card kpi-gold" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+              <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+              <Label text="📈" styleClass="kpi-icon"/>
+              <Label fx:id="statTotalUsers" text="" styleClass="kpi-value"/>
+              <Label text="%admin.stat.total_users" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-green" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+              <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+              <Label text="" styleClass="kpi-icon"/>
+              <Label fx:id="statActiveUsers" text="" styleClass="kpi-value"/>
+              <Label text="%admin.stat.active_accounts" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-blue" spacing="8" alignment="TOP_LEFT" HBox.hgrow="ALWAYS">
+              <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+              <Label text="📈" styleClass="kpi-icon"/>
+              <Label fx:id="statTotalLogs" text="" styleClass="kpi-value"/>
+              <Label text="%admin.stat.logged_actions" styleClass="kpi-label"/>
+            </VBox>
+          </HBox>
+          <VBox styleClass="settings-section" spacing="10">
+            <Label text="%admin.section.system_actions" styleClass="settings-section-title"/>
+            <HBox spacing="12">
+              <Button text="%sys.btn.backup_db" styleClass="btn-primary" onAction="#handleSystemBackup"/>
+              <Button text="%sys.btn.clear_cache" styleClass="btn-outline" onAction="#handleClearCache"/>
+              <Button text="%sys.btn.test_notif" styleClass="btn-outline" onAction="#handleTestNotifications"/>
+            </HBox>
+          </VBox>
+        </VBox>
+      </Tab>
+
+      <!-- Tab 4 : Permissions -->
+      <Tab text="%admin.tab.permissions" closable="false">
+        <VBox spacing="12" style="-fx-padding: 16;">
+          <Label text="%perm.description" styleClass="card-title"/>
+          <ComboBox fx:id="roleSelector" prefWidth="220"/>
+          <TableView fx:id="permissionsTable" prefHeight="350">
+            <columns>
+              <TableColumn text="%perm.table.module"     prefWidth="180"/>
+              <TableColumn text="%perm.table.view"       prefWidth="80"/>
+              <TableColumn text="%perm.table.create"      prefWidth="80"/>
+              <TableColumn text="%perm.table.edit"   prefWidth="80"/>
+              <TableColumn text="%perm.table.delete"  prefWidth="80"/>
+              <TableColumn text="%perm.table.export"   prefWidth="80"/>
+            </columns>
+          </TableView>
+          <Button text="%sys.btn.save_permissions" styleClass="btn-primary"
+                  onAction="#handleSavePermissions"/>
+        </VBox>
+      </Tab>
+    </TabPane>
+  </VBox>
+</VBox>

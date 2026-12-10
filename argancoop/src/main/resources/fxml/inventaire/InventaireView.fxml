@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.argancoop.application.controllers.InventaireController"
+      spacing="0" styleClass="page-view">
+  <VBox spacing="14" styleClass="page-header-section">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <VBox spacing="2">
+        <Text text="%title.inventaire" styleClass="page-view-title"/>
+        <Label text="%desc.inventaire" styleClass="page-view-subtitle"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="%btn.inventory.new" styleClass="btn-primary" onAction="#handleNouvelInventaire"/>
+      <Button text="%btn.export.pdf" styleClass="btn-outline btn-sm" onAction="#handleExportPdf"/>
+    </HBox>
+  </VBox>
+  <VBox spacing="12" styleClass="page-content" VBox.vgrow="ALWAYS">
+    <HBox spacing="10">
+      <TextField fx:id="searchField" promptText="%search.inventaires"
+                 HBox.hgrow="ALWAYS" styleClass="search-bar"/>
+      <ComboBox fx:id="statutFilter" prefWidth="160"/>
+    </HBox>
+    <TableView fx:id="inventaireTable" VBox.vgrow="ALWAYS" styleClass="card">
+      <columns>
+        <TableColumn fx:id="colDateDebut"   text="%inventaire.table.date_debut"     prefWidth="140"/>
+        <TableColumn fx:id="colDateFin"     text="%inventaire.table.date_fin"       prefWidth="140"/>
+        <TableColumn fx:id="colStatut"      text="%inventaire.table.statut"         prefWidth="100"/>
+        <TableColumn fx:id="colNbProduits"  text="%inventaire.table.produits"       prefWidth="80"/>
+        <TableColumn fx:id="colEcarts"      text="%inventaire.table.ecarts"         prefWidth="80"/>
+        <TableColumn fx:id="colNotes"       text="%inventaire.table.notes"          prefWidth="250"/>
+      </columns>
+      <placeholder>
+        <Label text="%inventaire.empty" styleClass="table-placeholder"/>
+      </placeholder>
+    </TableView>
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="pagination-bar">
+      <Label fx:id="statusLabel" text="" styleClass="status-label" HBox.hgrow="ALWAYS"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="prevPageBtn" text="%btn.previous" styleClass="btn-outline btn-sm" onAction="#handlePrevPage"/>
+      <Label fx:id="pageInfoLabel" text="%pagination.page" styleClass="pagination-label"/>
+      <Button fx:id="nextPageBtn" text="%btn.next" styleClass="btn-outline btn-sm" onAction="#handleNextPage"/>
+    </HBox>
+    <VBox fx:id="lignePanel" spacing="10" styleClass="card" managed="false" visible="false">
+      <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+      <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="inventaireDetailTitle" text="%inventaire.detail.title" styleClass="card-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="%inventaire.detail.btn.line" styleClass="btn-secondary btn-sm" onAction="#handleSaisirLigne"/>
+        <Button fx:id="fermerBtn" text="%inventaire.detail.btn.finish" styleClass="btn-secondary btn-sm" onAction="#handleTerminerInventaire"/>
+        <Button fx:id="validerBtn" text="%inventaire.detail.btn.validate" styleClass="btn-success btn-sm" onAction="#handleValiderInventaire"/>
+      </HBox>
+      <HBox spacing="8">
+        <TextField fx:id="notesField" promptText="%inventaire.detail.placeholder.notes" HBox.hgrow="ALWAYS"/>
+      </HBox>
+      <TableView fx:id="ligneTable" prefHeight="250" styleClass="card">
+        <columns>
+          <TableColumn fx:id="colLigneProduit"   text="%inventaire.detail.table.produit"         prefWidth="220"/>
+          <TableColumn fx:id="colLigneTheorique"  text="%inventaire.detail.table.stock_theorique" prefWidth="120"/>
+          <TableColumn fx:id="colLignePhysique"   text="%inventaire.detail.table.stock_physique"  prefWidth="120"/>
+          <TableColumn fx:id="colLigneEcart"      text="%inventaire.detail.table.ecart"           prefWidth="80"/>
+        </columns>
+        <placeholder>
+          <Label text="%inventaire.detail.empty" styleClass="table-placeholder"/>
+        </placeholder>
+      </TableView>
+    </VBox>
+  </VBox>
+</VBox>
